@@ -5,6 +5,7 @@ generator client {
 
 datasource db {
   provider = "postgresql"
+  schemas  = ["pgcashlog"]
 }
 
 /// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
@@ -24,6 +25,7 @@ model accounts {
   transactions    transactions[]
 
   @@index([user_id], map: "idx_accounts_user_id")
+  @@schema("pgcashlog")
 }
 
 /// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
@@ -42,6 +44,7 @@ model budgets {
   @@unique([user_id, category_id, month, year], map: "uq_user_category_month_year")
   @@index([category_id], map: "idx_budgets_category_id")
   @@index([user_id, year, month], map: "idx_budgets_user_year_month")
+  @@schema("pgcashlog")
 }
 
 /// This model contains an expression index which requires additional setup for migrations. Visit https://pris.ly/d/expression-indexes for more info.
@@ -55,6 +58,8 @@ model categories {
   users      users?     @relation(fields: [user_id], references: [id], onDelete: Restrict, onUpdate: NoAction)
   expenses   expenses[]
   incomes    incomes[]
+
+  @@schema("pgcashlog")
 }
 
 /// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
@@ -69,6 +74,7 @@ model expenses {
   transactions   transactions @relation(fields: [transaction_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
 
   @@index([category_id], map: "idx_expenses_category_id")
+  @@schema("pgcashlog")
 }
 
 /// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
@@ -83,6 +89,7 @@ model incomes {
   transactions   transactions @relation(fields: [transaction_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
 
   @@index([category_id], map: "idx_incomes_category_id")
+  @@schema("pgcashlog")
 }
 
 /// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
@@ -98,6 +105,7 @@ model transactions {
   accounts         accounts  @relation(fields: [account_id], references: [id], onUpdate: NoAction)
 
   @@index([account_id, transaction_date], map: "idx_transactions_account_date")
+  @@schema("pgcashlog")
 }
 
 /// This model contains an expression index which requires additional setup for migrations. Visit https://pris.ly/d/expression-indexes for more info.
@@ -113,4 +121,6 @@ model users {
   accounts          accounts[]
   budgets           budgets[]
   categories        categories[]
+
+  @@schema("pgcashlog")
 }
