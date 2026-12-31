@@ -1,8 +1,6 @@
-import "dotenv/config";
 import app from "./app.js";
+import { env } from "./config/env.js";
 import { prisma } from "./shared/database/prisma.js";
-
-const PORT = process.env.PORT || 5000;
 
 app.get("/db-con-test", async (req, res) => {
   try {
@@ -14,6 +12,6 @@ app.get("/db-con-test", async (req, res) => {
   }
 });
 
-app.listen(PORT, () => {
-  console.log(`App is running at ${PORT}`);
+app.listen(env.PORT, () => {
+  console.log(`App is running at ${env.PORT}`);
 });
